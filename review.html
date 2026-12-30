@@ -1,0 +1,2665 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Invoice Desk — Maryam's Review</title>
+<style>
+  :root {
+    --bg: #eef1f6;
+    --surface: #ffffff;
+    --surface-soft: #f8fafc;
+    --surface-muted: #f1f5f9;
+    --border: rgba(15, 23, 42, .08);
+    --border-strong: rgba(15, 23, 42, .14);
+    --line: #d4dce8;
+    --ink: #0f172a;
+    --ink-2: #334155;
+    --muted: #64748b;
+    --subtle: #94a3b8;
+
+    --brand: #2563eb;
+    --brand-dark: #1d4ed8;
+    --brand-soft: #eff6ff;
+    --brand-ring: rgba(37, 99, 235, .18);
+
+    --green: #059669;
+    --green-dark: #047857;
+    --green-bg: #ecfdf5;
+    --green-border: #a7f3d0;
+
+    --amber: #b45309;
+    --amber-solid: #d97706;
+    --amber-bg: #fffbeb;
+    --amber-border: #fcd34d;
+
+    --red: #b91c1c;
+    --red-solid: #dc2626;
+    --red-bg: #fef2f2;
+    --red-border: #fecaca;
+
+    --radius-sm: 6px;
+    --radius-md: 9px;
+    --radius-lg: 13px;
+
+    --shadow-xs: 0 1px 2px rgba(15, 23, 42, .04);
+    --shadow-sm: 0 1px 2px rgba(15, 23, 42, .05), 0 4px 12px -4px rgba(15, 23, 42, .08);
+    --shadow-panel: 0 1px 2px rgba(15, 23, 42, .04), 0 12px 28px -14px rgba(15, 23, 42, .14);
+    --shadow-paper: 0 1px 3px rgba(15, 23, 42, .10), 0 18px 40px -16px rgba(15, 23, 42, .28);
+    --shadow-pop: 0 12px 32px -8px rgba(15, 23, 42, .24), 0 2px 6px rgba(15, 23, 42, .08);
+
+    --font: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-display: "Segoe UI Variable Display", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  html, body { height: 100%; }
+
+  body {
+    margin: 0;
+    font-family: var(--font);
+    font-size: 13px;
+    line-height: 1.4;
+    color: var(--ink);
+    background:
+      radial-gradient(960px 460px at 85% -10%, rgba(37, 99, 235, .07), transparent 60%),
+      radial-gradient(720px 380px at 12% 108%, rgba(16, 185, 129, .045), transparent 58%),
+      var(--bg);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  /* Custom subtle scrollbars */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(100, 116, 139, .32) transparent;
+  }
+  *::-webkit-scrollbar { width: 7px; height: 7px; }
+  *::-webkit-scrollbar-track { background: transparent; }
+  *::-webkit-scrollbar-thumb {
+    background: rgba(100, 116, 139, .28);
+    border-radius: 999px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+  *::-webkit-scrollbar-thumb:hover {
+    background: rgba(100, 116, 139, .48);
+    border: 2px solid transparent;
+    background-clip: content-box;
+  }
+
+  /* ---------- Topbar ---------- */
+  .topbar {
+    height: 48px;
+    position: relative;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 16px;
+    background: linear-gradient(95deg, #0b1120 0%, #111c33 55%, #162441 100%);
+    color: #f1f5f9;
+    font-size: 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, .07);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .05), 0 4px 18px rgba(2, 6, 23, .22);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; flex: none; }
+  .brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #3b82f6 0%, #0ea5e9 55%, #14b8a6 100%);
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .35), 0 4px 12px rgba(37, 99, 235, .42);
+  }
+  .brand-mark svg { width: 15px; height: 15px; display: block; }
+  .brand-copy { display: flex; flex-direction: column; line-height: 1.08; }
+  .brand-name {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 680;
+    letter-spacing: -.01em;
+    color: #fff;
+  }
+  .brand-tag {
+    margin-top: 2px;
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: #93a8c7;
+  }
+
+  .topbar-divider {
+    width: 1px;
+    height: 18px;
+    background: rgba(255, 255, 255, .14);
+    flex: none;
+  }
+
+  .file-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    max-width: 34%;
+    padding: 5px 11px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, .07);
+    border: 1px solid rgba(255, 255, 255, .10);
+    color: #e2e8f0;
+  }
+  .file-chip svg { width: 13px; height: 13px; flex: none; color: #93c5fd; }
+  #file-name {
+    font-size: 11.5px;
+    font-weight: 600;
+    letter-spacing: .005em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 1 auto;
+    min-width: 0;
+  }
+
+  .status-chip {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, .12);
+    border: 1px solid rgba(148, 163, 184, .18);
+    transition: background .2s ease, border-color .2s ease;
+  }
+  .status-chip.is-ready { background: rgba(16, 185, 129, .14); border-color: rgba(52, 211, 153, .30); }
+  .status-chip.is-warn { background: rgba(245, 158, 11, .14); border-color: rgba(251, 191, 36, .30); }
+  .status-chip.is-stop { background: rgba(239, 68, 68, .16); border-color: rgba(248, 113, 113, .32); }
+  .status-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    flex: none;
+    background: #60a5fa;
+    box-shadow: 0 0 0 3px rgba(96, 165, 250, .20);
+  }
+  .status-dot.is-reading { animation: pulse-dot 1.4s ease-in-out infinite; }
+  .status-dot.is-ready { background: #34d399; box-shadow: 0 0 0 3px rgba(52, 211, 153, .20); }
+  .status-dot.is-warn { background: #fbbf24; box-shadow: 0 0 0 3px rgba(251, 191, 36, .22); }
+  .status-dot.is-stop { background: #f87171; box-shadow: 0 0 0 3px rgba(248, 113, 113, .24); }
+  #status {
+    color: #dbe7f8;
+    font-size: 11.5px;
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .topbar-export-btn {
+    flex: none;
+    height: 28px;
+    padding: 0 11px;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    border: 1px solid rgba(110, 231, 183, .62);
+    border-radius: 999px;
+    background: rgba(16, 185, 129, .18);
+    color: #ecfdf5;
+    font: 650 11px/1 var(--font);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .topbar-export-btn svg { width: 12px; height: 12px; flex: none; }
+  .topbar-export-btn:disabled { cursor: not-allowed; }
+  .topbar-export-btn.is-ready {
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    border-color: #34d399;
+    color: #fff;
+    box-shadow: 0 3px 10px -4px rgba(16, 185, 129, .7);
+  }
+  .topbar-export-btn.is-ready:hover:not(:disabled) { filter: brightness(1.06); }
+  .topbar-export-btn:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+
+  .help-wrap { position: relative; flex: none; }
+  .help-btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(255, 255, 255, .14);
+    background: rgba(255, 255, 255, .06);
+    color: #cbd5e1;
+    font: 700 12px/1 var(--font);
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, border-color .15s ease;
+  }
+  .help-btn:hover { background: rgba(255, 255, 255, .13); color: #fff; border-color: rgba(255, 255, 255, .24); }
+  .help-btn:focus-visible { outline: 2px solid #60a5fa; outline-offset: 2px; }
+
+  .shortcuts-pop {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 10px);
+    width: 268px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border-strong);
+    box-shadow: var(--shadow-pop);
+    color: var(--ink);
+    z-index: 40;
+    animation: fade-in .14s ease;
+  }
+  .shortcuts-title {
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .shortcut-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 4px 0;
+    font-size: 12px;
+    color: var(--ink-2);
+  }
+  .shortcut-row + .shortcut-row { border-top: 1px solid #f1f5f9; }
+  .kbd {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 6px;
+    border-radius: 5px;
+    font-size: 10.5px;
+    font-weight: 650;
+    color: var(--ink-2);
+    background: #f1f5f9;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 1px 0 rgba(15, 23, 42, .06);
+    white-space: nowrap;
+  }
+
+  /* ---------- Main 3-column Workspace ---------- */
+  .app {
+    display: grid;
+    grid-template-columns: 236px minmax(0, 0.84fr) minmax(0, 1.16fr);
+    gap: 12px;
+    height: calc(100vh - 48px);
+    padding: 12px;
+  }
+
+  /* ---------- Sidebar Queue ---------- */
+  .sidebar {
+    min-height: 0;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    padding: 12px 10px 10px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-panel);
+  }
+  .side-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 0 4px 9px;
+    border-bottom: 1px solid #eef2f6;
+  }
+  .side-title-wrap { min-width: 0; }
+  .side-eyebrow {
+    margin-bottom: 2px;
+    font-size: 9px;
+    font-weight: 750;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+    color: var(--subtle);
+  }
+  #folder-name {
+    font-family: var(--font-display);
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -.015em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .count-badge {
+    flex: none;
+    min-width: 24px;
+    height: 22px;
+    padding: 0 7px;
+    border-radius: 7px;
+    display: grid;
+    place-items: center;
+    background: var(--surface-muted);
+    color: var(--ink-2);
+    border: 1px solid var(--border);
+    font-size: 11px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .progress-wrap {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    padding: 10px 4px 6px;
+  }
+  .progress-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 10.5px;
+    font-weight: 600;
+    color: var(--muted);
+    font-variant-numeric: tabular-nums;
+  }
+  .progress-track {
+    width: 100%;
+    height: 6px;
+    border-radius: 999px;
+    background: #e6ecf4;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563eb 0%, #0ea5e9 55%, #10b981 100%);
+    transition: width .35s cubic-bezier(.22, 1, .36, 1);
+  }
+  .progress-fill.is-complete {
+    background: linear-gradient(90deg, #059669, #10b981);
+  }
+  #progress-text { white-space: nowrap; }
+  #progress-pct { color: var(--ink-2); font-weight: 700; }
+
+  .side-actions {
+    flex: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 4px 2px 0;
+  }
+  .add-files {
+    flex: none;
+    width: 100%;
+    height: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px dashed #93c5fd;
+    border-radius: var(--radius-md);
+    background: linear-gradient(180deg, #f8fbff, #eff6ff);
+    color: var(--brand-dark);
+    font: 650 11.5px/1 var(--font);
+    cursor: pointer;
+    transition: background .15s ease, border-color .15s ease, transform .1s ease;
+  }
+  .add-files:hover:not(:disabled) { background: #dbeafe; border-color: #60a5fa; border-style: solid; }
+  .add-files:active:not(:disabled) { transform: translateY(1px); }
+  .add-files:disabled { opacity: .6; cursor: wait; }
+  .add-files svg { width: 13px; height: 13px; flex: none; }
+
+  .export-btn {
+    flex: none;
+    width: 100%;
+    min-height: 32px;
+    padding: 0 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 1px solid #6ee7b7;
+    border-radius: var(--radius-md);
+    background: #ecfdf5;
+    color: #065f46;
+    font: 650 11.5px/1 var(--font);
+    white-space: nowrap;
+    cursor: pointer;
+    box-shadow: var(--shadow-xs);
+    transition: background .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .export-btn.is-ready {
+    background: linear-gradient(180deg, #10b981 0%, #059669 100%);
+    border-color: #047857;
+    color: #fff;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 3px 10px -4px rgba(5, 150, 105, .55);
+  }
+  .export-btn.is-ready:hover:not(:disabled) {
+    filter: brightness(1.04);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 5px 14px -4px rgba(5, 150, 105, .62);
+  }
+  .export-btn:disabled { cursor: not-allowed; box-shadow: none; }
+  .export-btn svg { width: 13px; height: 13px; flex: none; }
+  .export-note {
+    flex: none;
+    margin: 0 2px;
+    font-size: 10px;
+    line-height: 1.25;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  #upload-msg {
+    margin: 0 2px;
+    padding: 0;
+    font-size: 10.5px;
+    line-height: 1.35;
+    color: var(--muted);
+    overflow-wrap: anywhere;
+    border-radius: 6px;
+  }
+  #upload-msg:not(:empty) {
+    margin-top: 6px;
+    padding: 5px 8px;
+    background: var(--surface-soft);
+    border: 1px solid var(--border);
+  }
+  #upload-msg.err {
+    color: var(--red);
+    background: var(--red-bg);
+    border-color: var(--red-border);
+  }
+
+  .filter-bar {
+    flex: none;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2px;
+    margin: 9px 2px 4px;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--surface-muted);
+    border: 1px solid var(--border);
+  }
+  .filter-btn {
+    height: 23px;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font: 600 10.5px/1 var(--font);
+    cursor: pointer;
+    transition: background .15s ease, color .15s ease, box-shadow .15s ease;
+  }
+  .filter-btn:hover:not(.active) { color: var(--ink-2); }
+  .filter-btn.active {
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-xs);
+  }
+
+  #file-list {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0 2px 2px 2px;
+    overflow: auto;
+    min-height: 0;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .list-empty {
+    padding: 16px 8px;
+    text-align: center;
+    font-size: 11.5px;
+    color: var(--subtle);
+  }
+  .file-item {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 7px 8px 7px 9px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    min-width: 0;
+    cursor: pointer;
+    transition: background .14s ease, border-color .14s ease, box-shadow .14s ease;
+  }
+  .file-item:hover:not(.current) { background: var(--surface-soft); border-color: var(--border); }
+  .file-item:focus-visible { outline: 2px solid #93c5fd; outline-offset: 1px; }
+  .file-item.current {
+    background: linear-gradient(135deg, #eff6ff 0%, #e8f1ff 100%);
+    border-color: #bfdbfe;
+    box-shadow: inset 3px 0 0 var(--brand), 0 2px 8px -4px rgba(37, 99, 235, .32);
+  }
+  .file-lead {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+  }
+  .file-type-dot {
+    flex: none;
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    padding: 2px 4px;
+    border-radius: 4px;
+    background: #f1f5f9;
+    color: #64748b;
+    border: 1px solid rgba(15, 23, 42, .06);
+  }
+  .file-type-dot.pdf { background: #fef2f2; color: #b91c1c; border-color: #fecaca; }
+  .file-item.current .file-type-dot:not(.pdf) { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
+  .file-item .fname {
+    font-size: 12px;
+    font-weight: 500;
+    color: var(--ink-2);
+    letter-spacing: .002em;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  .file-item.current .fname { font-weight: 650; color: #1e3a8a; }
+
+  .pill {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 9.5px;
+    line-height: 1.2;
+    padding: 2.5px 6px;
+    border-radius: 999px;
+    font-weight: 650;
+    letter-spacing: .01em;
+    background: #f1f5f9;
+    color: #475569;
+    border: 1px solid transparent;
+    white-space: nowrap;
+  }
+  .pill::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: currentColor; opacity: .85; }
+  .pill.reading { background: #dbeafe; color: #1d4ed8; border-color: #bfdbfe; }
+  .pill.reading::before { animation: pulse-dot 1.2s ease-in-out infinite; }
+  .pill.check { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .pill.ready { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
+  .pill.entered { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+  .pill.set_aside { background: #e2e8f0; color: #475569; border-color: #cbd5e1; }
+  .pill.error { background: #fee2e2; color: #b91c1c; border-color: #fecaca; }
+
+  /* ---------- Document Viewer Pane ---------- */
+  .page-pane {
+    position: relative;
+    min-height: 0;
+    min-width: 0;
+    background-color: #e3e8f0;
+    background-image: radial-gradient(rgba(15, 23, 42, .07) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), var(--shadow-xs);
+  }
+  .page-scroll {
+    flex: 1;
+    min-height: 0;
+    width: 100%;
+    padding: 16px 16px 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: auto;
+  }
+  .page-scroll.is-zoomed {
+    align-items: flex-start;
+    justify-content: flex-start;
+  }
+  #page-msg {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    padding: 16px;
+  }
+  .page-wrap {
+    position: relative;
+    display: inline-block;
+    max-width: 100%;
+    line-height: 0;
+    border-radius: 5px;
+    transition: width .16s ease;
+  }
+  .page-wrap.is-zoomed { max-width: none; flex: none; margin: 0 auto; }
+  .page-wrap img {
+    display: block;
+    max-width: 100%;
+    max-height: calc(100vh - 134px);
+    width: auto;
+    height: auto;
+    border-radius: 5px;
+    background: #fff;
+    box-shadow: var(--shadow-paper);
+  }
+  .page-wrap.is-zoomed img {
+    width: 100%;
+    max-width: none;
+    max-height: none;
+  }
+  #highlight {
+    position: absolute;
+    display: none;
+    z-index: 2;
+    border: 2px solid var(--brand);
+    background: rgba(37, 99, 235, .14);
+    border-radius: 3px;
+    pointer-events: none;
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .72), 0 4px 12px rgba(37, 99, 235, .20);
+    transition: left .14s ease, top .14s ease, width .14s ease, height .14s ease;
+  }
+  #highlight.warn {
+    border-color: var(--amber-solid);
+    background: rgba(245, 158, 11, .18);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .72), 0 4px 12px rgba(217, 119, 6, .20);
+  }
+  #highlight.err {
+    border-color: var(--red-solid);
+    background: rgba(239, 68, 68, .17);
+    box-shadow: 0 0 0 2px rgba(255, 255, 255, .72), 0 4px 12px rgba(220, 38, 38, .22);
+  }
+
+  .zoom-bar {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 5;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    padding: 4px;
+    border-radius: 999px;
+    background: rgba(15, 23, 42, .84);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, .12);
+    box-shadow: 0 8px 24px -6px rgba(2, 6, 23, .45);
+    color: #f1f5f9;
+  }
+  .zoom-btn {
+    min-width: 28px;
+    height: 24px;
+    padding: 0 7px;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: #e2e8f0;
+    font: 600 11.5px/1 var(--font);
+    cursor: pointer;
+    transition: background .12s ease, color .12s ease;
+  }
+  .zoom-btn:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+  .zoom-btn:focus-visible { outline: 2px solid #60a5fa; outline-offset: 1px; }
+  .zoom-btn.is-fit { padding: 0 9px; font-size: 11px; }
+  .zoom-label {
+    min-width: 42px;
+    text-align: center;
+    font-size: 11px;
+    font-weight: 600;
+    color: #cbd5e1;
+    font-variant-numeric: tabular-nums;
+    user-select: none;
+  }
+  .zoom-sep { width: 1px; height: 14px; background: rgba(255, 255, 255, .18); margin: 0 2px; }
+
+  /* ---------- Right Form Pane ---------- */
+  .form-pane {
+    min-height: 0;
+    min-width: 0;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    box-shadow: var(--shadow-panel);
+  }
+
+  .form-head {
+    flex: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 9px 16px;
+    background: linear-gradient(180deg, #fcfdff, #f8fafc);
+    border-bottom: 1px solid #e9eef5;
+  }
+  .form-head-left { min-width: 0; display: flex; align-items: center; gap: 8px; }
+  #form-title {
+    font-family: var(--font-display);
+    font-size: 13.5px;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -.01em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  #form-summary {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .form-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow: auto;
+    padding: 12px 16px 14px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .form-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px 14px;
+    align-content: start;
+  }
+  .block {
+    min-width: 0;
+    padding: 9px 11px 8px;
+    border-radius: 10px;
+    background: var(--surface-soft);
+    border: 1px solid #e6edf5;
+  }
+  .block[data-side="left"] { grid-column: 1; }
+  .block[data-side="right"] { grid-column: 2; }
+  .block-table {
+    grid-column: 1 / -1;
+    padding: 0;
+    background: var(--surface);
+    border: 1px solid #e2e8f0;
+    overflow: hidden;
+  }
+  .block-title {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: .09em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-bottom: 6px;
+    margin-bottom: 6px;
+    border-bottom: 1px solid #e7edf5;
+  }
+  .block-table .block-title {
+    padding: 7px 10px;
+    margin-bottom: 0;
+    background: var(--surface-soft);
+    border-bottom: 1px solid #e2e8f0;
+  }
+  .block-title::before {
+    content: "";
+    width: 3px;
+    height: 11px;
+    border-radius: 2px;
+    background: linear-gradient(180deg, #3b82f6, #0ea5e9);
+    flex: none;
+  }
+  .add-row {
+    margin-left: auto;
+    height: 24px;
+    padding: 0 9px;
+    border: 1px solid #bfdbfe;
+    border-radius: 6px;
+    background: var(--brand-soft);
+    color: var(--brand-dark);
+    font: 650 11px/1 var(--font);
+    letter-spacing: .005em;
+    text-transform: none;
+    cursor: pointer;
+    transition: background .14s ease, border-color .14s ease;
+  }
+  .add-row:hover:not(:disabled) { background: #dbeafe; border-color: #93c5fd; }
+  .add-row:disabled { opacity: .55; cursor: not-allowed; }
+
+  .field {
+    display: grid;
+    grid-template-columns: minmax(70px, 31%) minmax(0, 1fr);
+    align-items: start;
+    gap: 8px;
+    margin-bottom: 6px;
+    min-width: 0;
+  }
+  .field:last-child { margin-bottom: 0; }
+  .field > label {
+    padding-top: 7px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #475569;
+    line-height: 1.2;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .box-wrap { position: relative; min-width: 0; }
+  .box-wrap input {
+    width: 100%;
+    height: 31px;
+    font: inherit;
+    font-size: 12.5px;
+    font-weight: 500;
+    padding: 3px 46px 3px 9px;
+    border: 1px solid var(--line);
+    border-radius: 7px;
+    background: var(--surface);
+    color: var(--ink);
+    box-shadow: var(--shadow-xs);
+    transition: border-color .14s ease, box-shadow .14s ease, background .14s ease;
+  }
+  .box-wrap input:hover { border-color: #b2bfd2; }
+  .box-wrap input.num { text-align: right; padding-right: 48px; font-variant-numeric: tabular-nums; }
+  .sure {
+    position: absolute;
+    right: 5px;
+    top: 15.5px;
+    transform: translateY(-50%);
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+    padding: 2.5px 4.5px;
+    border-radius: 5px;
+    background: #f1f5f9;
+    color: #64748b;
+    pointer-events: none;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+  .msgs { display: flex; flex-direction: column; gap: 3px; margin-top: 4px; }
+  .msg {
+    font-size: 10.5px;
+    line-height: 1.3;
+    font-weight: 500;
+    padding: 3px 6px;
+    border-radius: 5px;
+    border-left: 2px solid currentColor;
+  }
+  .msg.warn { color: var(--amber); background: rgba(254, 243, 199, .55); }
+  .msg.err { color: var(--red); background: rgba(254, 226, 226, .45); }
+  .msg .use {
+    display: inline-flex;
+    align-items: center;
+    font-size: 10px;
+    line-height: 1.2;
+    margin-left: 5px;
+    padding: 1.5px 7px;
+    border: 1px solid currentColor;
+    border-radius: 999px;
+    background: #fff;
+    color: inherit;
+    cursor: pointer;
+    font-weight: 650;
+    transition: background .12s ease, color .12s ease;
+  }
+  .msg .use:hover { background: currentColor; color: #fff; }
+
+  .fld.warn input { border-color: #eab308; background: var(--amber-bg); }
+  .fld.err input { border-color: #ef4444; background: var(--red-bg); }
+  .fld.stop input { border-color: #dc2626; background: #fee2e2; box-shadow: 0 0 0 1px rgba(220, 38, 38, .45) inset; }
+  .fld.warn .sure { background: #fef3c7; color: #92400e; }
+  .fld.err .sure, .fld.stop .sure { background: #fee2e2; color: var(--red); }
+
+  .field:focus-within input, .cell:focus-within input {
+    border-color: var(--brand);
+    background: #fff;
+    box-shadow: 0 0 0 3px var(--brand-ring);
+    outline: none;
+  }
+  .fld.err:focus-within input, .fld.stop:focus-within input {
+    border-color: var(--red-solid);
+    box-shadow: 0 0 0 3px rgba(220, 38, 38, .15);
+  }
+  .fld.warn:focus-within input {
+    border-color: var(--amber-solid);
+    box-shadow: 0 0 0 3px rgba(217, 119, 6, .16);
+  }
+
+  /* ---------- Line Items Table ---------- */
+  table.items { width: 100%; border-collapse: separate; border-spacing: 0; table-layout: fixed; }
+  table.items th {
+    font-size: 9.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--muted);
+    background: #f1f5f9;
+    border: 0;
+    border-bottom: 1px solid #dbe3ee;
+    padding: 6px 6px;
+    text-align: left;
+  }
+  table.items th:nth-child(1) { width: 28%; }
+  table.items th:nth-child(2) { width: 11%; }
+  table.items th:nth-child(3) { width: 10%; text-align: right; }
+  table.items th:nth-child(4) { width: 12.5%; text-align: right; }
+  table.items th:nth-child(5) { width: 9%; text-align: right; }
+  table.items th:nth-child(6) { width: 24.5%; text-align: right; }
+  table.items th:nth-child(7) { width: 5%; padding: 6px 2px; text-align: center; }
+  table.items tbody tr { transition: background .12s ease; }
+  table.items tbody tr:hover { background: #f8fbff; }
+  table.items td {
+    border: 0;
+    border-bottom: 1px solid #edf2f7;
+    padding: 4px 3px;
+    vertical-align: top;
+  }
+  table.items tbody tr:last-child td { border-bottom: 0; }
+  table.items td.row-act { text-align: center; padding: 5px 1px 0; }
+  .del-row {
+    width: 24px;
+    height: 26px;
+    padding: 0;
+    display: inline-grid;
+    place-items: center;
+    border: 1px solid transparent;
+    border-radius: 6px;
+    background: transparent;
+    color: #94a3b8;
+    font: 700 15px/1 var(--font);
+    cursor: pointer;
+    transition: background .12s ease, color .12s ease, border-color .12s ease;
+  }
+  .del-row:hover:not(:disabled) { background: #fee2e2; color: var(--red); border-color: #fecaca; }
+  .del-row:disabled { opacity: .4; cursor: not-allowed; }
+  table.items .box-wrap input { height: 29px; font-size: 12px; padding: 2px 34px 2px 6px; border-radius: 6px; }
+  table.items .box-wrap input.num { padding-right: 36px; }
+  table.items .sure { top: 14.5px; font-size: 8px; padding: 1.5px 3px; right: 3px; border-radius: 4px; }
+
+  /* ---------- Empty / Status States ---------- */
+  .placeholder, .done, .page-error {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+    color: var(--muted);
+    padding: 32px 24px;
+    min-height: 220px;
+    margin: auto 0;
+    border-radius: 12px;
+    font-size: 13px;
+  }
+  .placeholder {
+    background: var(--surface-soft);
+    border: 1px dashed #cbd5e1;
+  }
+  .placeholder::before {
+    content: "";
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    border: 3px solid #dbe4ef;
+    border-top-color: var(--brand);
+    animation: spin .9s linear infinite;
+  }
+  .done {
+    font-family: var(--font-display);
+    font-size: 16.5px;
+    font-weight: 700;
+    letter-spacing: -.015em;
+    color: var(--green-dark);
+    background: linear-gradient(180deg, #f0fdf4, #ecfdf5);
+    border: 1px solid var(--green-border);
+  }
+  .done::before {
+    content: "\2713";
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #10b981, #059669);
+    color: #fff;
+    font-size: 24px;
+    font-weight: 700;
+    box-shadow: 0 8px 20px -6px rgba(5, 150, 105, .45);
+  }
+  .page-error {
+    color: var(--red);
+    font-size: 13.5px;
+    font-weight: 550;
+    line-height: 1.5;
+    background: var(--red-bg);
+    border: 1px solid var(--red-border);
+  }
+  .page-error::before {
+    content: "!";
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: #fee2e2;
+    border: 1px solid #fca5a5;
+    color: var(--red);
+    font-size: 22px;
+    font-weight: 800;
+  }
+
+  /* ---------- Sticky Action Footer ---------- */
+  .actions {
+    flex: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    background: linear-gradient(180deg, #ffffff, #f8fafc);
+    border-top: 1px solid #e2e8f0;
+    box-shadow: 0 -4px 14px -10px rgba(15, 23, 42, .12);
+  }
+  #approve {
+    height: 34px;
+    padding: 0 20px;
+    font: 650 13px var(--font);
+    color: #fff;
+    background: linear-gradient(180deg, #3b82f6 0%, #2563eb 100%);
+    border: 1px solid #1d4ed8;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .25), 0 4px 12px -4px rgba(37, 99, 235, .55);
+    transition: transform .12s ease, box-shadow .12s ease, filter .12s ease;
+  }
+  #approve:hover:not(:disabled) {
+    filter: brightness(1.04);
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .28), 0 6px 16px -4px rgba(37, 99, 235, .62);
+    transform: translateY(-1px);
+  }
+  #approve:active:not(:disabled) { transform: translateY(0); }
+  #approve:disabled {
+    background: #e2e8f0;
+    border-color: #cbd5e1;
+    color: #94a3b8;
+    cursor: not-allowed;
+    box-shadow: none;
+  }
+  #approve:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--brand-ring), 0 4px 12px -4px rgba(37, 99, 235, .5); }
+
+  #set-aside {
+    height: 34px;
+    padding: 0 15px;
+    font: 650 12.5px var(--font);
+    color: var(--red);
+    background: var(--surface);
+    border: 1px solid var(--red-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  #set-aside:hover:not(:disabled) { background: var(--red-bg); border-color: #fca5a5; }
+  #set-aside:disabled { border-color: #dbe3ee; color: #94a3b8; background: #f8fafc; cursor: not-allowed; }
+  #set-aside:focus-visible { outline: none; border-color: #ef4444; box-shadow: 0 0 0 3px rgba(220, 38, 38, .15); }
+
+  #undo-entry {
+    height: 34px;
+    padding: 0 15px;
+    font: 650 12.5px var(--font);
+    color: var(--amber);
+    background: var(--amber-bg);
+    border: 1px solid var(--amber-border);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background .12s ease, border-color .12s ease;
+  }
+  #undo-entry:hover:not(:disabled) { background: #fef3c7; border-color: #f59e0b; }
+  #undo-entry:disabled { border-color: #dbe3ee; color: #94a3b8; background: #f8fafc; cursor: not-allowed; }
+  #undo-entry:focus-visible { outline: none; border-color: var(--amber-solid); box-shadow: 0 0 0 3px rgba(217, 119, 6, .16); }
+
+  #approve-msg {
+    font-size: 11.5px;
+    font-weight: 500;
+    color: var(--muted);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    margin-left: 4px;
+  }
+  .action-hint {
+    margin-left: auto;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 10.5px;
+    color: var(--subtle);
+    white-space: nowrap;
+    flex: none;
+  }
+
+  /* ---------- Animations ---------- */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @keyframes fade-in {
+    from { opacity: 0; transform: translateY(-4px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes pulse-dot {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .45; transform: scale(.85); }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-3px); }
+    75% { transform: translateX(3px); }
+  }
+  .shake { animation: shake .28s ease; }
+
+  @media (max-width: 1120px) {
+    .app { grid-template-columns: 204px minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 8px; padding: 8px; }
+    .form-grid { grid-template-columns: minmax(0, 1fr); }
+    .block[data-side="left"], .block[data-side="right"] { grid-column: 1; }
+    .action-hint { display: none; }
+    .topbar-export-btn { padding: 0 8px; font-size: 10.5px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="brand-mark" aria-hidden="true">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="m9 15 2 2 4-4"/></svg>
+    </div>
+    <div class="brand-copy">
+      <span class="brand-name">Invoice Desk</span>
+      <span class="brand-tag">Maryam's review</span>
+    </div>
+  </div>
+  <span class="topbar-divider" aria-hidden="true"></span>
+  <div class="file-chip">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+    <span id="file-name">Loading…</span>
+  </div>
+  <div class="topbar-right">
+    <div id="status-chip" class="status-chip">
+      <span id="status-dot" class="status-dot" aria-hidden="true"></span>
+      <span id="status"></span>
+    </div>
+    <button id="export-zoho-top" type="button" class="topbar-export-btn" disabled title="Approve at least one invoice first to enable Zoho Books CSV export.">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+      <span id="export-zoho-top-label">Export Zoho CSV (0)</span>
+    </button>
+    <div class="help-wrap">
+      <button id="shortcuts-btn" type="button" class="help-btn" aria-label="Keyboard shortcuts" aria-expanded="false" aria-controls="shortcuts-pop" title="Keyboard shortcuts">?</button>
+      <div id="shortcuts-pop" class="shortcuts-pop" hidden>
+        <div class="shortcuts-title">Shortcuts &amp; tips</div>
+        <div class="shortcut-row"><span>Accept warning &amp; next</span><span class="kbd">Enter</span></div>
+        <div class="shortcut-row"><span>Approve when ready</span><span class="kbd">Enter</span></div>
+        <div class="shortcut-row"><span>Edit or undo entered</span><span class="kbd">Click row</span></div>
+        <div class="shortcut-row"><span>Reopen set-aside page</span><span class="kbd">Click row</span></div>
+        <div class="shortcut-row"><span>Close this tip</span><span class="kbd">Esc</span></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="app">
+  <aside class="sidebar">
+    <div class="side-head">
+      <div class="side-title-wrap">
+        <div class="side-eyebrow">Queue</div>
+        <div id="folder-name">invoices</div>
+      </div>
+      <span id="file-count" class="count-badge"></span>
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span id="progress-text"></span>
+        <span id="progress-pct"></span>
+      </div>
+      <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+    </div>
+
+    <div class="side-actions">
+      <button id="add-files" type="button" class="add-files">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+        <span id="add-files-label">Add invoices</span>
+      </button>
+      <input id="file-picker" type="file" multiple accept=".png,.jpg,.jpeg,.webp,.bmp,.tif,.tiff,.pdf,image/*,application/pdf" hidden>
+      <button id="export-zoho" type="button" class="export-btn" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        <span id="export-zoho-label">Export Zoho CSV (0)</span>
+      </button>
+      <div id="export-note" class="export-note">Approve an invoice to enable export</div>
+    </div>
+
+    <div id="upload-msg" aria-live="polite"></div>
+
+    <div class="filter-bar" role="tablist" aria-label="Filter invoices">
+      <button type="button" class="filter-btn active" data-filter="all" role="tab" aria-selected="true">All</button>
+      <button type="button" class="filter-btn" data-filter="pending" role="tab" aria-selected="false">Pending</button>
+      <button type="button" class="filter-btn" data-filter="done" role="tab" aria-selected="false">Done</button>
+    </div>
+
+    <ul id="file-list"></ul>
+  </aside>
+
+  <section class="page-pane" aria-label="Invoice preview">
+    <div id="page-scroll" class="page-scroll">
+      <div class="page-wrap" id="page-wrap">
+        <img id="page-img" alt="Invoice page">
+        <div id="highlight" aria-hidden="true"></div>
+      </div>
+      <div id="page-msg" hidden></div>
+    </div>
+    <div id="zoom-bar" class="zoom-bar" hidden>
+      <button id="zoom-out" type="button" class="zoom-btn" aria-label="Zoom out" title="Zoom out">−</button>
+      <span id="zoom-label" class="zoom-label">Fit</span>
+      <button id="zoom-in" type="button" class="zoom-btn" aria-label="Zoom in" title="Zoom in">+</button>
+      <span class="zoom-sep" aria-hidden="true"></span>
+      <button id="zoom-fit" type="button" class="zoom-btn is-fit" title="Fit to window">Fit</button>
+    </div>
+  </section>
+
+  <section class="form-pane" aria-label="Invoice details">
+    <div class="form-head">
+      <div class="form-head-left">
+        <span id="form-title">Invoice details</span>
+        <span id="form-badge" class="pill" hidden></span>
+      </div>
+      <span id="form-summary"></span>
+    </div>
+
+    <div class="form-scroll">
+      <div id="form" class="form-grid"></div>
+      <div id="placeholder" class="placeholder" hidden></div>
+      <div id="page-error" class="page-error" hidden></div>
+      <div id="done" class="done" hidden></div>
+    </div>
+
+    <div class="actions" id="actions" hidden>
+      <button id="approve" type="button" disabled>Approve</button>
+      <button id="undo-entry" type="button" hidden>Undo entry</button>
+      <button id="set-aside" type="button" hidden>Set aside</button>
+      <span id="approve-msg" aria-live="polite"></span>
+      <span class="action-hint"><span class="kbd">Enter</span> next / approve</span>
+    </div>
+  </section>
+</main>
+
+<script>
+(() => {
+  "use strict";
+
+  const $ = (id) => document.getElementById(id);
+  const clone = (x) => JSON.parse(JSON.stringify(x));
+
+  const state = {
+    doc: null,
+    folder: "invoices",
+    files: [],
+    filter: "all",
+    zoom: null, // null = fit to pane, number = percentage (e.g. 100, 125, 150)
+    current: null,
+    ready: false,
+    pollBusy: false,
+    viewMode: "loading",
+    placeholderKind: null,
+    pageFile: null,
+    pageKind: null,
+    editingEntered: false,
+    original: null,
+    answer: null,
+    reads: new Map(),
+    problems: [],
+    accepted: new Set(),
+    edited: new Set(),
+    fields: new Map(),
+    order: [],
+    focusKey: null,
+    checkSeq: 0,
+    viewSeq: 0,
+    lastChecked: "",
+    timer: null,
+    saving: false,
+    uploading: false,
+  };
+
+  function isReadable(kind) {
+    return kind === "check" || kind === "ready" || kind === "entered";
+  }
+
+  function kindOf(file) {
+    const item = state.files.find((f) => f.file === file);
+    return item ? item.kind : null;
+  }
+
+  function getPath(obj, key) {
+    let cur = obj;
+    for (const part of key.split(".")) {
+      if (cur == null) return undefined;
+      cur = cur[part];
+    }
+    return cur;
+  }
+
+  function setPath(obj, key, value) {
+    const parts = key.split(".");
+    let cur = obj;
+    for (let i = 0; i < parts.length - 1; i++) cur = cur[parts[i]];
+    cur[parts[parts.length - 1]] = value;
+  }
+
+  function inputValue(type, v) {
+    if (v === null || v === undefined) return "";
+    return String(v);
+  }
+
+  function parseValue(type, raw) {
+    if (type !== "number") return raw;
+    const s = raw.trim().replace(/,/g, "");
+    if (s === "") return null;
+    const n = Number(s);
+    return Number.isFinite(n) ? n : null;
+  }
+
+  function formatSure(v) {
+    if (v === null || v === undefined || !Number.isFinite(v)) return "—";
+    return (v * 100).toFixed(2).replace(/\.?0+$/, "") + "%";
+  }
+
+  function byKey(problems) {
+    const m = new Map();
+    for (const p of problems) {
+      if (!m.has(p.key)) m.set(p.key, []);
+      m.get(p.key).push(p);
+    }
+    return m;
+  }
+
+  function sigOf(p) {
+    return p.level + "|" + p.say + "|" + (p.suggest === undefined || p.suggest === null ? "" : p.suggest);
+  }
+
+  function signatures(problems) {
+    const m = new Map();
+    for (const [k, list] of byKey(problems)) {
+      m.set(k, list.map(sigOf).sort().join("||"));
+    }
+    return m;
+  }
+
+  function hasStop(problems = state.problems) {
+    return problems.some((p) => p.level === "stop");
+  }
+
+  function pendingOrder(problems = state.problems) {
+    const issues = byKey(problems);
+    const out = [];
+    for (const key of state.order) {
+      const list = issues.get(key);
+      if (!list || !list.length) continue;
+      const stop = list.some((p) => p.level === "stop");
+      if (stop || !state.accepted.has(key)) out.push(key);
+    }
+    return out;
+  }
+
+  function nextPendingAfter(key, problems) {
+    const pending = pendingOrder(problems);
+    if (!pending.length) return null;
+    const idx = state.order.indexOf(key);
+    return pending.find((k) => state.order.indexOf(k) > idx) || pending[0];
+  }
+
+  function setStatusTone(tone) {
+    const chip = $("status-chip");
+    const dot = $("status-dot");
+    chip.classList.remove("is-ready", "is-warn", "is-stop");
+    dot.classList.remove("is-reading", "is-ready", "is-warn", "is-stop");
+    if (tone) {
+      if (tone !== "reading") chip.classList.add("is-" + tone);
+      dot.classList.add("is-" + tone);
+    }
+  }
+
+  function applyZoom() {
+    const wrap = $("page-wrap");
+    const scroll = $("page-scroll");
+    const img = $("page-img");
+    const label = $("zoom-label");
+    if (state.zoom === null) {
+      wrap.classList.remove("is-zoomed");
+      scroll.classList.remove("is-zoomed");
+      wrap.style.width = "";
+      label.textContent = "Fit";
+    } else {
+      const nat = img.naturalWidth || 900;
+      const target = Math.max(240, Math.round((nat * state.zoom) / 100));
+      wrap.classList.add("is-zoomed");
+      scroll.classList.add("is-zoomed");
+      wrap.style.width = target + "px";
+      label.textContent = state.zoom + "%";
+    }
+    if (state.focusKey && state.viewMode === "read") highlight(state.focusKey);
+  }
+
+  function stepZoom(delta) {
+    const cur = state.zoom === null ? 100 : state.zoom;
+    state.zoom = Math.min(250, Math.max(50, cur + delta));
+    applyZoom();
+  }
+
+  function updateFormHeader() {
+    const title = $("form-title");
+    const badge = $("form-badge");
+    const summary = $("form-summary");
+    if (state.viewMode === "read") {
+      const item = state.files.find((f) => f.file === state.pageFile);
+      title.textContent = item ? item.name : (state.pageFile || "Invoice details");
+      const stops = state.problems.filter((p) => p.level === "stop").length;
+      const pending = pendingOrder().length;
+      badge.hidden = false;
+      if (state.editingEntered) {
+        badge.className = "pill entered";
+        badge.textContent = "entered";
+      } else if (stops) {
+        badge.className = "pill error";
+        badge.textContent = stops + " stop";
+      } else if (pending) {
+        badge.className = "pill check";
+        badge.textContent = pending + " to check";
+      } else {
+        badge.className = "pill ready";
+        badge.textContent = "ready";
+      }
+      if (stops) summary.textContent = stops + (stops === 1 ? " blocking issue" : " blocking issues");
+      else if (pending) summary.textContent = pending + (pending === 1 ? " field to review" : " fields to review");
+      else summary.textContent = state.editingEntered ? "Editable saved entry" : "No issues remaining";
+    } else if (state.viewMode === "error") {
+      title.textContent = state.pageFile || "Read error";
+      badge.hidden = false;
+      badge.className = "pill error";
+      badge.textContent = "could not read";
+      summary.textContent = "Set aside to continue";
+    } else if (state.viewMode === "done") {
+      title.textContent = "Queue complete";
+      badge.hidden = false;
+      badge.className = "pill entered";
+      badge.textContent = "done";
+      summary.textContent = "All pages handled";
+    } else {
+      title.textContent = state.pageFile || "Invoice details";
+      badge.hidden = state.placeholderKind !== "reading";
+      if (state.placeholderKind === "reading") {
+        badge.className = "pill reading";
+        badge.textContent = "reading";
+      }
+      summary.textContent = state.placeholderKind === "reading" ? "Extracting fields…" : "Waiting in queue";
+    }
+  }
+
+  function resetPageState() {
+    clearTimeout(state.timer);
+    state.timer = null;
+    state.viewSeq++;
+    state.checkSeq++;
+    state.placeholderKind = null;
+    state.original = null;
+    state.answer = null;
+    state.reads = new Map();
+    state.problems = [];
+    state.accepted = new Set();
+    state.edited = new Set();
+    state.fields = new Map();
+    state.order = [];
+    state.focusKey = null;
+    state.lastChecked = "";
+    state.saving = false;
+    state.pageKind = null;
+    state.editingEntered = false;
+    state.zoom = null;
+    applyZoom();
+    $("form").replaceChildren();
+    $("approve-msg").textContent = "";
+    $("highlight").style.display = "none";
+  }
+
+  function matchesFilter(item) {
+    if (state.filter === "pending") return item.kind !== "entered" && item.kind !== "set_aside";
+    if (state.filter === "done") return item.kind === "entered" || item.kind === "set_aside";
+    return true;
+  }
+
+  function renderList(files, current) {
+    if (Array.isArray(files)) state.files = files;
+    if (current !== undefined) state.current = current;
+    const frag = document.createDocumentFragment();
+    const visible = state.files.filter(matchesFilter);
+    if (!visible.length) {
+      const empty = document.createElement("li");
+      empty.className = "list-empty";
+      empty.textContent = state.files.length ? "No invoices in this filter." : "No invoices yet.";
+      frag.append(empty);
+    } else {
+      for (const item of visible) {
+        const li = document.createElement("li");
+        li.className = "file-item" + (item.file === state.current ? " current" : "");
+        li.tabIndex = 0;
+        li.setAttribute("role", "button");
+        if (item.kind === "set_aside") {
+          li.classList.add("reopenable");
+          li.title = item.file + " - click to reopen";
+        } else if (item.kind === "entered") {
+          li.title = item.file + " - click to edit or undo";
+        } else {
+          li.title = item.file + " - click to open";
+        }
+        const activate = () => {
+          if (item.kind === "set_aside") reopenPage(item.file);
+          else selectPage(item.file);
+        };
+        li.addEventListener("click", activate);
+        li.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            activate();
+          }
+        });
+        const lead = document.createElement("div");
+        lead.className = "file-lead";
+        const ext = (item.name.split(".").pop() || "").toUpperCase();
+        const typeDot = document.createElement("span");
+        typeDot.className = "file-type-dot" + (ext === "PDF" ? " pdf" : "");
+        typeDot.textContent = ext === "PDF" ? "PDF" : "IMG";
+        const name = document.createElement("span");
+        name.className = "fname";
+        name.textContent = item.name;
+        lead.append(typeDot, name);
+
+        const pill = document.createElement("span");
+        pill.className = "pill " + item.kind;
+        pill.textContent = item.state;
+        li.append(lead, pill);
+        frag.append(li);
+      }
+    }
+    $("file-list").replaceChildren(frag);
+    $("folder-name").textContent = state.folder;
+    const total = state.files.length;
+    const done = state.files.filter((f) => f.kind === "entered" || f.kind === "set_aside").length;
+    const pct = total ? Math.round((done / total) * 100) : 0;
+    $("file-count").textContent = total ? String(total) : "0";
+    const fill = $("progress-fill");
+    fill.style.width = pct + "%";
+    fill.classList.toggle("is-complete", total > 0 && done === total);
+    $("progress-text").textContent = total ? done + " of " + total + " done" : "No files";
+    $("progress-pct").textContent = total ? pct + "%" : "";
+    updateExportButton();
+  }
+
+  function updateExportButton() {
+    const note = $("export-note");
+    const enteredCount = state.files.filter((f) => f.kind === "entered").length;
+    const text = "Export Zoho CSV (" + enteredCount + ")";
+    const title = enteredCount > 0
+      ? "Download " + enteredCount + " approved " + (enteredCount === 1 ? "invoice" : "invoices") + " as zoho_bills.csv"
+      : "Approve at least one invoice first to enable Zoho Books CSV export.";
+    for (const [btnId, labelId] of [["export-zoho", "export-zoho-label"], ["export-zoho-top", "export-zoho-top-label"]]) {
+      const btn = $(btnId);
+      const label = $(labelId);
+      if (label) label.textContent = text;
+      if (btn) {
+        btn.classList.toggle("is-ready", enteredCount > 0);
+        btn.disabled = enteredCount === 0;
+        btn.title = title;
+      }
+    }
+    if (note) note.hidden = enteredCount > 0;
+  }
+
+  function renderStatus() {
+    const el = $("status");
+    if (state.saving) { el.textContent = "Saving…"; setStatusTone("reading"); return; }
+    if (state.viewMode === "error") {
+      el.textContent = "Could not read this page — set it aside to continue";
+      setStatusTone("stop");
+      updateFormHeader();
+      return;
+    }
+    if (state.viewMode !== "read") { updateFormHeader(); return; }
+    const stops = state.problems.filter((p) => p.level === "stop").length;
+    const pending = pendingOrder().length;
+    if (stops) {
+      el.textContent = "Stop: " + stops + " problem" + (stops === 1 ? "" : "s") +
+        (state.editingEntered ? " must be fixed to save" : " must be fixed, or Set aside");
+      setStatusTone("stop");
+    } else if (pending) {
+      el.textContent = pending === 1
+        ? "1 box needs a look — Enter accepts and moves on"
+        : pending + " boxes need a look — Enter accepts and moves on";
+      setStatusTone("warn");
+    } else if (state.editingEntered) {
+      el.textContent = "Entered — edit and Save changes, or Undo entry";
+      setStatusTone("ready");
+    } else {
+      el.textContent = "All clear — press Enter to approve";
+      setStatusTone("ready");
+    }
+    updateFormHeader();
+  }
+
+  function updateApproveState() {
+    const btn = $("approve");
+    const aside = $("set-aside");
+    const undo = $("undo-entry");
+    const read = state.viewMode === "read";
+    const err = state.viewMode === "error";
+    const showActions = read || err;
+    $("actions").hidden = !showActions;
+    btn.hidden = !read;
+    btn.textContent = state.editingEntered ? "Save changes" : "Approve";
+    undo.hidden = !(read && state.editingEntered);
+    undo.disabled = state.saving;
+    const showAside = (read && !state.editingEntered) || err;
+    aside.hidden = !showAside;
+    aside.disabled = state.saving;
+    btn.disabled = !read || state.saving || hasStop() || pendingOrder().length > 0;
+  }
+
+  function highlight(key) {
+    const h = $("highlight");
+    const r = state.reads.get(key);
+    const box = r && r.box;
+    if (!Array.isArray(box) || box.length !== 4 || box.some((v) => typeof v !== "number")) {
+      h.style.display = "none";
+      return;
+    }
+    h.style.display = "block";
+    h.style.left = box[0] * 100 + "%";
+    h.style.top = box[1] * 100 + "%";
+    h.style.width = (box[2] - box[0]) * 100 + "%";
+    h.style.height = (box[3] - box[1]) * 100 + "%";
+    const list = byKey(state.problems).get(key) || [];
+    const red = list.some((p) => p.level === "check" || p.level === "stop");
+    h.className = red ? "err" : list.length ? "warn" : "";
+  }
+
+  function focusField(key, select) {
+    const ref = state.fields.get(key);
+    if (!ref) return;
+    ref.input.focus();
+    if (select && typeof ref.input.select === "function") ref.input.select();
+  }
+
+  function renderProblems() {
+    const issues = byKey(state.problems);
+    for (const [key, ref] of state.fields) {
+      const list = issues.get(key) || [];
+      ref.el.classList.remove("warn", "err", "stop");
+      const stop = list.some((p) => p.level === "stop");
+      const check = list.some((p) => p.level === "check");
+      if (stop) ref.el.classList.add("stop", "err");
+      else if (check) ref.el.classList.add("err");
+      else if (list.length) ref.el.classList.add("warn");
+
+      ref.msgs.replaceChildren();
+      for (const p of list) {
+        const line = document.createElement("div");
+        line.className = "msg " + (p.level === "unsure" ? "warn" : "err");
+        const txt = document.createElement("span");
+        txt.textContent = p.say;
+        line.append(txt);
+        if (p.suggest !== null && p.suggest !== undefined && p.suggest !== "") {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "use";
+          b.tabIndex = -1;
+          b.textContent = "Use " + p.suggest;
+          b.addEventListener("mousedown", (e) => e.preventDefault());
+          b.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            applySuggestion(key, p.suggest);
+          });
+          line.append(b);
+        } else if (key === "vendor" && p.say.includes("not in our vendor list")) {
+          const b = document.createElement("button");
+          b.type = "button";
+          b.className = "use";
+          b.tabIndex = -1;
+          b.textContent = "Add vendor";
+          b.addEventListener("mousedown", (e) => e.preventDefault());
+          b.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            addVendor();
+          });
+          line.append(b);
+        }
+        ref.msgs.append(line);
+      }
+    }
+    updateApproveState();
+    renderStatus();
+    if (state.focusKey) highlight(state.focusKey);
+  }
+
+  function applyProblems(problems) {
+    const oldSig = signatures(state.problems);
+    const newSig = signatures(problems);
+    for (const [k, sig] of newSig) {
+      if (oldSig.get(k) !== sig) state.accepted.delete(k);
+    }
+    for (const k of [...state.accepted]) {
+      if (!newSig.has(k)) state.accepted.delete(k);
+    }
+    state.problems = problems;
+    renderProblems();
+  }
+
+  function scheduleCheck(delay = 300) {
+    clearTimeout(state.timer);
+    state.timer = setTimeout(() => { recheckNow(); }, delay);
+  }
+
+  async function recheckNow(force = false) {
+    clearTimeout(state.timer);
+    state.timer = null;
+    if (state.viewMode !== "read") return state.problems;
+    const file = state.pageFile;
+    const snapshot = JSON.stringify(state.answer);
+    if (!force && snapshot === state.lastChecked) return state.problems;
+    const seq = ++state.checkSeq;
+    let res;
+    try {
+      res = await fetch("/check", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ file, answer: state.answer }),
+      });
+    } catch (e) {
+      return state.problems;
+    }
+    if (!res.ok) return state.problems;
+    let data;
+    try { data = await res.json(); } catch (e) { return state.problems; }
+    if (!data || !data.ok) return state.problems;
+    if (seq !== state.checkSeq || snapshot !== JSON.stringify(state.answer)) return state.problems;
+    if (state.pageFile !== file || state.viewMode !== "read") return state.problems;
+    state.lastChecked = snapshot;
+    if (Array.isArray(data.files)) renderList(data.files, state.current);
+    applyProblems(data.problems || []);
+    return state.problems;
+  }
+
+  async function addVendor() {
+    if (state.viewMode !== "read" || state.saving) return;
+    const name = String(state.answer.vendor || "").trim();
+    const gstin = String(state.answer.vendor_gstin || "").trim().toUpperCase();
+    const msg = $("approve-msg");
+    if (!name) {
+      msg.textContent = "Enter a vendor name first.";
+      focusField("vendor", true);
+      return;
+    }
+    if (!gstin) {
+      msg.textContent = "Enter the vendor's GSTIN before adding.";
+      focusField("vendor_gstin", true);
+      return;
+    }
+    msg.textContent = "Adding vendor…";
+    let res, data;
+    try {
+      res = await fetch("/add-vendor", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, gstin }),
+      });
+      data = await res.json();
+    } catch (e) {
+      msg.textContent = "Could not add vendor: " + e.message;
+      return;
+    }
+    if (!res.ok || !data || !data.ok) {
+      msg.textContent = (data && data.error) || "Could not add vendor";
+      return;
+    }
+    if (Array.isArray(data.files)) renderList(data.files, state.current);
+    msg.textContent = "Added " + data.vendor.name + " to vendors.csv";
+    await recheckNow(true);
+  }
+
+  function applySuggestion(key, value) {
+    if (state.viewMode !== "read" || state.saving) return;
+    const ref = state.fields.get(key);
+    if (!ref) return;
+    const file = state.pageFile;
+    const type = ref.input.dataset.type;
+    ref.input.value = inputValue(type, value);
+    setPath(state.answer, key, parseValue(type, ref.input.value));
+    state.accepted.delete(key);
+    state.edited.add(key);
+    ref.input.focus();
+    recheckNow().then(() => {
+      if (state.pageFile === file && state.viewMode === "read") highlight(key);
+    });
+  }
+
+  async function handleEnter(key) {
+    if (state.saving || state.viewMode !== "read") return;
+    const file = state.pageFile;
+    const problems = await recheckNow();
+    if (state.saving || state.pageFile !== file || state.viewMode !== "read") return;
+    const mine = byKey(problems).get(key) || [];
+    if (mine.some((p) => p.level === "stop")) {
+      const ref = state.fields.get(key);
+      if (ref) {
+        ref.el.classList.remove("shake");
+        void ref.el.offsetWidth;
+        ref.el.classList.add("shake");
+        setTimeout(() => ref.el.classList.remove("shake"), 400);
+      }
+      updateApproveState();
+      renderStatus();
+      if (!$("set-aside").hidden) $("set-aside").focus();
+      return;
+    }
+    const wasEdited = state.edited.has(key);
+    state.edited.delete(key);
+    if (wasEdited && mine.length) {
+      updateApproveState();
+      renderStatus();
+      return;
+    }
+    if (mine.length) state.accepted.add(key);
+    const next = nextPendingAfter(key, problems);
+    updateApproveState();
+    renderStatus();
+    if (next) focusField(next, true);
+    else $("approve").focus();
+  }
+
+  function clearPanes() {
+    $("page-wrap").hidden = true;
+    $("page-img").hidden = true;
+    $("page-img").removeAttribute("src");
+    $("page-msg").hidden = true;
+    $("page-msg").textContent = "";
+    $("zoom-bar").hidden = true;
+    $("form").hidden = true;
+    $("placeholder").hidden = true;
+    $("page-error").hidden = true;
+    $("done").hidden = true;
+    $("actions").hidden = true;
+  }
+
+  function showPlaceholder(file, kind) {
+    resetPageState();
+    state.viewMode = "placeholder";
+    state.pageFile = file;
+    state.placeholderKind = kind;
+    state.current = file;
+    clearPanes();
+    const reading = kind === "reading";
+    $("page-msg").hidden = false;
+    $("page-msg").textContent = reading ? "Reading this page…" : "Waiting for the reader…";
+    $("placeholder").hidden = false;
+    $("placeholder").textContent = reading
+      ? "Reading " + file + "…"
+      : "Waiting for the reader to reach " + file + "…";
+    $("file-name").textContent = file;
+    $("status").textContent = reading ? "Reading — one moment" : "Waiting";
+    setStatusTone(reading ? "reading" : "");
+    updateApproveState();
+    updateFormHeader();
+  }
+
+  function showErrorPage(page) {
+    resetPageState();
+    state.viewMode = "error";
+    state.pageFile = page.file;
+    state.pageKind = "error";
+    state.current = page.file;
+    clearPanes();
+    $("page-msg").hidden = false;
+    $("page-msg").textContent = "This page could not be read.";
+    $("page-error").hidden = false;
+    $("page-error").textContent =
+      "The reader could not read " + page.file + ". " + (page.error || "") +
+      " Set it aside and carry on.";
+    $("file-name").textContent = page.file;
+    $("status").textContent = "Could not read this page — set it aside to continue";
+    setStatusTone("stop");
+    updateApproveState();
+    updateFormHeader();
+  }
+
+  function showDone() {
+    resetPageState();
+    state.viewMode = "done";
+    state.pageFile = null;
+    state.current = null;
+    clearPanes();
+    $("page-msg").hidden = false;
+    $("page-msg").textContent = "All pages done.";
+    const entered = state.files.filter((f) => f.kind === "entered").length;
+    const aside = state.files.filter((f) => f.kind === "set_aside").length;
+    $("done").hidden = false;
+    $("done").textContent = "All done — " + entered + " entered" +
+      (aside ? ", " + aside + " set aside" : "") + ".";
+    $("file-name").textContent = state.folder || "All pages done";
+    $("status").textContent = "Every page has been handled";
+    setStatusTone("ready");
+    updateApproveState();
+    updateFormHeader();
+  }
+
+  function loadPage(page) {
+    resetPageState();
+    state.viewMode = "read";
+    state.pageFile = page.file;
+    state.pageKind = page.kind;
+    state.editingEntered = Boolean(page.entered || page.kind === "entered");
+    state.current = page.file;
+    state.original = clone(page.answer || {});
+    state.answer = clone(page.answer || {});
+    state.lastChecked = JSON.stringify(state.answer);
+    for (const r of page.reads || []) state.reads.set(r.key, r);
+    state.problems = page.problems || [];
+    clearPanes();
+    $("page-wrap").hidden = false;
+    $("page-img").hidden = !page.image_url;
+    $("zoom-bar").hidden = !page.image_url;
+    $("form").hidden = false;
+    if (page.image_url) {
+      $("page-img").src = page.image_url + (page.image_url.includes("?") ? "&" : "?") + "v=" + Date.now();
+    } else {
+      $("page-msg").hidden = false;
+      $("page-msg").textContent = "No page image available.";
+    }
+    $("file-name").textContent = page.file;
+    $("approve").textContent = state.editingEntered ? "Save changes" : "Approve";
+    buildForm();
+    renderProblems();
+    const pending = pendingOrder();
+    if (pending.length) focusField(pending[0], true);
+    else $("approve").focus();
+  }
+
+  async function fetchPage(file) {
+    const seq = state.viewSeq;
+    let res, page;
+    try {
+      res = await fetch("/page?file=" + encodeURIComponent(file));
+      if (!res.ok) return;
+      page = await res.json();
+    } catch (e) {
+      return;
+    }
+    if (seq !== state.viewSeq || state.saving) return;
+    if (state.current !== file) return;
+    if (state.viewMode === "read" && state.pageFile === file) return;
+    if (state.viewMode === "error" && state.pageFile === file) return;
+    if (isReadable(page.kind)) loadPage(page);
+    else if (page.kind === "error") showErrorPage(page);
+    else if (page.kind === "reading" || page.kind === "waiting") showPlaceholder(file, page.kind);
+  }
+
+  function applyAdvance(data) {
+    if (data && Array.isArray(data.files)) renderList(data.files, data.current);
+    else if (data && "current" in data) state.current = data.current;
+    if (!data || !data.current) {
+      showDone();
+      return;
+    }
+    const file = data.current;
+    const page = data.page;
+    if (page && page.file === file) {
+      if (isReadable(page.kind)) { loadPage(page); return; }
+      if (page.kind === "error") { showErrorPage(page); return; }
+      if (page.kind === "reading" || page.kind === "waiting") { showPlaceholder(file, page.kind); return; }
+    }
+    const kind = kindOf(file);
+    if (isReadable(kind) || kind === "error") {
+      state.current = file;
+      fetchPage(file);
+      return;
+    }
+    showPlaceholder(file, kind || "waiting");
+  }
+
+  async function selectPage(file) {
+    if (state.saving || !file) return;
+    state.saving = true;
+    $("upload-msg").classList.remove("err");
+    $("upload-msg").textContent = "";
+    updateApproveState();
+    renderStatus();
+    let res, data;
+    try {
+      res = await fetch("/select", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ file }),
+      });
+      data = await res.json();
+    } catch (e) {
+      state.saving = false;
+      $("upload-msg").classList.add("err");
+      $("upload-msg").textContent = "Could not open page: " + e.message;
+      updateApproveState();
+      renderStatus();
+      return;
+    }
+    state.saving = false;
+    if (!res.ok || !data || !data.ok) {
+      $("upload-msg").classList.add("err");
+      $("upload-msg").textContent = (data && data.error) || "Could not open page";
+      updateApproveState();
+      renderStatus();
+      return;
+    }
+    applyAdvance(data);
+  }
+
+  async function undoEntry() {
+    if (state.saving || state.viewMode !== "read" || !state.editingEntered) return;
+    state.saving = true;
+    updateApproveState();
+    renderStatus();
+    const file = state.pageFile;
+    let res, data;
+    try {
+      res = await fetch("/undo-entry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ file }),
+      });
+      data = await res.json();
+    } catch (e) {
+      state.saving = false;
+      $("approve-msg").textContent = "Could not undo entry: " + e.message;
+      updateApproveState();
+      renderStatus();
+      return;
+    }
+    state.saving = false;
+    if (!res.ok || !data || !data.ok) {
+      $("approve-msg").textContent = (data && data.error) || "Could not undo entry";
+      updateApproveState();
+      renderStatus();
+      return;
+    }
+    applyAdvance(data);
+    $("approve-msg").textContent = "Entry undone — moved back to review";
+  }
+
+  async function reopenPage(file) {
+    if (state.saving) return;
+    state.saving = true;
+    $("upload-msg").classList.remove("err");
+    $("upload-msg").textContent = "";
+    updateApproveState();
+    renderStatus();
+    let res, data;
+    try {
+      res = await fetch("/reopen", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ file }),
+      });
+      data = await res.json();
+    } catch (e) {
+      state.saving = false;
+      $("upload-msg").classList.add("err");
+      $("upload-msg").textContent = "Could not reopen: " + e.message;
+      updateApproveState();
+      renderStatus();
+      return;
+    }
+    state.saving = false;
+    if (!res.ok || !data.ok) {
+      $("upload-msg").classList.add("err");
+      $("upload-msg").textContent = (data && data.error) || "Could not reopen";
+      updateApproveState();
+      renderStatus();
+      return;
+    }
+    applyAdvance(data);
+  }
+
+  async function approve() {
+    if (state.saving || state.viewMode !== "read") return;
+    if (pendingOrder().length || hasStop()) return;
+    state.saving = true;
+    updateApproveState();
+    renderStatus();
+    const file = state.pageFile;
+    const isEdit = state.editingEntered;
+    let res, data;
+    try {
+      res = await fetch(isEdit ? "/update-entry" : "/approve", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ file, answer: state.answer }),
+      });
+      data = await res.json();
+    } catch (e) {
+      state.saving = false;
+      if (state.pageFile === file) {
+        $("approve-msg").textContent = "Could not save: " + e.message;
+        renderStatus();
+        updateApproveState();
+      }
+      return;
+    }
+    if (state.pageFile !== file || state.viewMode !== "read") return;
+    if (!res.ok || !data.ok) {
+      state.saving = false;
+      if (Array.isArray(data.files)) renderList(data.files, state.current);
+      if (data.problems) applyProblems(data.problems);
+      $("approve-msg").textContent = (data && data.error) || "Not approved";
+      renderStatus();
+      updateApproveState();
+      return;
+    }
+    state.saving = false;
+    if (isEdit) {
+      renderList(data.files, data.current);
+      state.original = clone(state.answer);
+      $("approve-msg").textContent = "Changes saved to entries.csv";
+      updateApproveState();
+      renderStatus();
+      return;
+    }
+    if (data.already && data.current === file) {
+      renderList(data.files, data.current);
+      updateApproveState();
+      return;
+    }
+    applyAdvance(data);
+  }
+
+  async function setAside() {
+    if (state.saving) return;
+    const can = state.viewMode === "error" || state.viewMode === "read";
+    if (!can) return;
+    state.saving = true;
+    updateApproveState();
+    renderStatus();
+    const file = state.pageFile;
+    const mode = state.viewMode;
+    let res, data;
+    try {
+      res = await fetch("/set-aside", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ file }),
+      });
+      data = await res.json();
+    } catch (e) {
+      state.saving = false;
+      if (state.pageFile === file && state.viewMode === mode) {
+        $("approve-msg").textContent = "Could not set aside: " + e.message;
+        renderStatus();
+        updateApproveState();
+      }
+      return;
+    }
+    if (state.pageFile !== file || state.viewMode !== mode) return;
+    if (!res.ok || !data.ok) {
+      state.saving = false;
+      $("approve-msg").textContent = (data && data.error) || "Not set aside";
+      renderStatus();
+      updateApproveState();
+      return;
+    }
+    state.saving = false;
+    if (data.already && data.current === file) {
+      renderList(data.files, data.current);
+      updateApproveState();
+      return;
+    }
+    applyAdvance(data);
+  }
+
+  function makeBox(f, key, value) {
+    const wrap = document.createElement("div");
+    wrap.className = "box-wrap";
+    const input = document.createElement("input");
+    input.type = "text";
+    input.autocomplete = "off";
+    input.spellcheck = false;
+    const type = f.type === "number" ? "number" : "string";
+    input.dataset.key = key;
+    input.dataset.type = type;
+    if (type === "number") {
+      input.inputMode = "decimal";
+      input.classList.add("num");
+    }
+    input.value = inputValue(type, value);
+    const sure = document.createElement("span");
+    sure.className = "sure";
+    const r = state.reads.get(key);
+    sure.textContent = formatSure(r ? r.sure : null);
+    wrap.append(input, sure);
+    const msgs = document.createElement("div");
+    msgs.className = "msgs";
+    wrap.append(msgs);
+
+    input.addEventListener("focus", () => {
+      state.focusKey = key;
+      highlight(key);
+    });
+    input.addEventListener("input", () => {
+      if (state.viewMode !== "read") return;
+      setPath(state.answer, key, parseValue(type, input.value));
+      state.accepted.delete(key);
+      state.edited.add(key);
+      scheduleCheck();
+    });
+    input.addEventListener("change", () => {
+      if (state.viewMode !== "read") return;
+      setPath(state.answer, key, parseValue(type, input.value));
+      scheduleCheck(0);
+    });
+    input.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        e.stopPropagation();
+        handleEnter(key);
+      }
+    });
+    return { wrap, input, msgs };
+  }
+
+  function remapRowKeys(prefix, removedIdx) {
+    const remapSet = (s) => {
+      const next = new Set();
+      for (const k of s) {
+        if (!k.startsWith(prefix)) { next.add(k); continue; }
+        const rest = k.slice(prefix.length);
+        const dot = rest.indexOf(".");
+        const idx = Number(rest.slice(0, dot));
+        if (idx < removedIdx) next.add(k);
+        else if (idx > removedIdx) next.add(prefix + (idx - 1) + rest.slice(dot));
+      }
+      return next;
+    };
+    const nextReads = new Map();
+    for (const [k, v] of state.reads) {
+      if (!k.startsWith(prefix)) { nextReads.set(k, v); continue; }
+      const rest = k.slice(prefix.length);
+      const dot = rest.indexOf(".");
+      const idx = Number(rest.slice(0, dot));
+      if (idx < removedIdx) nextReads.set(k, v);
+      else if (idx > removedIdx) nextReads.set(prefix + (idx - 1) + rest.slice(dot), v);
+    }
+    state.reads = nextReads;
+    state.accepted = remapSet(state.accepted);
+    state.edited = remapSet(state.edited);
+  }
+
+  function addLineRow(block) {
+    if (state.viewMode !== "read" || state.saving) return;
+    if (!Array.isArray(state.answer[block.key])) state.answer[block.key] = [];
+    const emptyRow = {};
+    for (const f of block.fields) emptyRow[f.key] = f.type === "number" ? null : "";
+    const newIdx = state.answer[block.key].length;
+    state.answer[block.key].push(emptyRow);
+    buildForm();
+    renderProblems();
+    const firstKey = block.fields.length ? block.key + "." + newIdx + "." + block.fields[0].key : null;
+    if (firstKey) focusField(firstKey, false);
+    recheckNow(true);
+  }
+
+  function removeLineRow(block, rowIdx) {
+    if (state.viewMode !== "read" || state.saving) return;
+    const rows = state.answer[block.key];
+    if (!Array.isArray(rows) || rowIdx < 0 || rowIdx >= rows.length) return;
+    rows.splice(rowIdx, 1);
+    remapRowKeys(block.key + ".", rowIdx);
+    state.focusKey = null;
+    $("highlight").style.display = "none";
+    buildForm();
+    renderProblems();
+    recheckNow(true);
+  }
+
+  function buildForm() {
+    const form = $("form");
+    form.replaceChildren();
+    state.fields = new Map();
+    state.order = [];
+    for (const block of state.doc.blocks) {
+      const bEl = document.createElement("div");
+      bEl.className = "block" + (block.table ? " block-table" : "");
+      if (block.side) bEl.dataset.side = block.side;
+      const title = document.createElement("div");
+      title.className = "block-title";
+      title.textContent = block.label || block.key;
+      if (block.table) {
+        const addBtn = document.createElement("button");
+        addBtn.type = "button";
+        addBtn.className = "add-row";
+        addBtn.textContent = "+ Add item";
+        addBtn.addEventListener("click", () => addLineRow(block));
+        title.append(addBtn);
+      }
+      bEl.append(title);
+
+      if (block.table) {
+        const table = document.createElement("table");
+        table.className = "items";
+        const thead = document.createElement("thead");
+        const hr = document.createElement("tr");
+        for (const f of block.fields) {
+          const th = document.createElement("th");
+          th.textContent = f.label || f.key;
+          hr.append(th);
+        }
+        const actTh = document.createElement("th");
+        actTh.setAttribute("aria-label", "Remove");
+        hr.append(actTh);
+        thead.append(hr);
+        table.append(thead);
+        const tbody = document.createElement("tbody");
+        const rows = state.answer[block.key] || [];
+        rows.forEach((row, r) => {
+          const tr = document.createElement("tr");
+          for (const f of block.fields) {
+            const key = block.key + "." + r + "." + f.key;
+            const td = document.createElement("td");
+            td.className = "cell fld";
+            td.dataset.key = key;
+            const box = makeBox(f, key, getPath(state.answer, key));
+            td.append(box.wrap);
+            tr.append(td);
+            state.fields.set(key, { el: td, input: box.input, msgs: box.msgs, wrap: box.wrap });
+            state.order.push(key);
+          }
+          const actTd = document.createElement("td");
+          actTd.className = "row-act";
+          const delBtn = document.createElement("button");
+          delBtn.type = "button";
+          delBtn.className = "del-row";
+          delBtn.title = "Remove this item";
+          delBtn.setAttribute("aria-label", "Remove item " + (r + 1));
+          delBtn.textContent = "×";
+          delBtn.addEventListener("click", () => removeLineRow(block, r));
+          actTd.append(delBtn);
+          tr.append(actTd);
+          tbody.append(tr);
+        });
+        table.append(tbody);
+        bEl.append(table);
+      } else {
+        for (const f of block.fields) {
+          const key = f.key;
+          const fieldEl = document.createElement("div");
+          fieldEl.className = "field fld";
+          fieldEl.dataset.key = key;
+          const lab = document.createElement("label");
+          lab.htmlFor = "in-" + key;
+          lab.textContent = f.label || f.key;
+          const box = makeBox(f, key, getPath(state.answer, key));
+          box.input.id = "in-" + key;
+          fieldEl.append(lab, box.wrap);
+          bEl.append(fieldEl);
+          state.fields.set(key, { el: fieldEl, input: box.input, msgs: box.msgs, wrap: box.wrap });
+          state.order.push(key);
+        }
+      }
+      form.append(bEl);
+    }
+  }
+
+  async function reconcile(list) {
+    if (state.saving) return;
+    state.current = list.current;
+    if (!list.current) {
+      if (state.viewMode !== "done") showDone();
+      return;
+    }
+    const file = list.current;
+    if ((state.viewMode === "read" || state.viewMode === "error") && state.pageFile === file) return;
+    const kind = kindOf(file);
+    if (isReadable(kind) || kind === "error") {
+      await fetchPage(file);
+      return;
+    }
+    if (kind === "reading" || kind === "waiting") {
+      if (state.viewMode === "placeholder" && state.pageFile === file && state.placeholderKind === kind) return;
+      showPlaceholder(file, kind);
+    }
+  }
+
+  async function poll() {
+    if (!state.ready || state.pollBusy || state.saving) return;
+    state.pollBusy = true;
+    try {
+      const res = await fetch("/list");
+      if (!res.ok) return;
+      const data = await res.json();
+      renderList(data.files, data.current);
+      await reconcile(data);
+    } catch (e) {
+      // keep the last good view; the next poll will try again
+    } finally {
+      state.pollBusy = false;
+    }
+  }
+
+  async function uploadFiles(fileList) {
+    const files = Array.from(fileList || []);
+    if (!files.length || state.uploading) return;
+    state.uploading = true;
+    const btn = $("add-files");
+    const label = $("add-files-label");
+    const msg = $("upload-msg");
+    btn.disabled = true;
+    label.textContent = "Adding…";
+    msg.classList.remove("err");
+    let added = 0;
+    const errors = [];
+    for (let i = 0; i < files.length; i++) {
+      const f = files[i];
+      msg.textContent = files.length > 1 ? `Adding ${i + 1} of ${files.length}…` : "Adding…";
+      try {
+        const res = await fetch("/upload?name=" + encodeURIComponent(f.name), {
+          method: "POST",
+          headers: { "Content-Type": f.type || "application/octet-stream" },
+          body: f,
+        });
+        let data = null;
+        try { data = await res.json(); } catch (e) { data = null; }
+        if (!res.ok || !data || !data.ok) {
+          errors.push(f.name + ": " + ((data && data.error) || ("HTTP " + res.status)));
+        } else {
+          added++;
+        }
+      } catch (e) {
+        errors.push(f.name + ": " + e.message);
+      }
+    }
+    state.uploading = false;
+    btn.disabled = false;
+    label.textContent = "Add invoices";
+    $("file-picker").value = "";
+    if (errors.length) {
+      msg.classList.add("err");
+      msg.textContent = (added ? added + " added. " : "") + errors[0]
+        + (errors.length > 1 ? " (+" + (errors.length - 1) + " more)" : "");
+    } else {
+      msg.textContent = added === 1 ? "Added 1 page" : "Added " + added + " pages";
+    }
+    await poll();
+  }
+
+  async function init() {
+    const res = await fetch("/data");
+    if (!res.ok) throw new Error("server returned " + res.status);
+    const data = await res.json();
+    state.doc = data.document;
+    state.folder = data.folder || "invoices";
+    state.current = data.current;
+    renderList(data.files, data.current);
+    const page = data.page;
+    if (!data.current) {
+      showDone();
+    } else if (page && page.file === data.current) {
+      if (isReadable(page.kind)) loadPage(page);
+      else if (page.kind === "error") showErrorPage(page);
+      else showPlaceholder(data.current, page.kind);
+    } else {
+      const kind = kindOf(data.current);
+      if (isReadable(kind) || kind === "error") {
+        state.viewMode = "placeholder";
+        state.pageFile = data.current;
+        await fetchPage(data.current);
+      } else {
+        showPlaceholder(data.current, kind || "waiting");
+      }
+    }
+    state.ready = true;
+  }
+
+  async function exportZoho() {
+    const msg = $("upload-msg");
+    const btns = [$("export-zoho"), $("export-zoho-top")].filter(Boolean);
+    const labels = [$("export-zoho-label"), $("export-zoho-top-label")].filter(Boolean);
+    msg.classList.remove("err");
+    btns.forEach((b) => { b.disabled = true; });
+    labels.forEach((l) => { l.textContent = "Exporting…"; });
+    try {
+      const res = await fetch("/export-zoho");
+      if (!res.ok) {
+        msg.classList.add("err");
+        msg.textContent = "Could not export Zoho CSV (HTTP " + res.status + ")";
+        return;
+      }
+      const text = await res.text();
+      const count = Number(res.headers.get("X-Export-Rows") || 0);
+      if (count <= 0) {
+        msg.textContent = "No approved entries to export yet.";
+        return;
+      }
+      const blob = new Blob([text], { type: "text/csv;charset=utf-8" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "zoho_bills.csv";
+      document.body.append(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      msg.textContent = "Exported " + count + (count === 1 ? " line item" : " line items") + " to zoho_bills.csv";
+    } catch (e) {
+      msg.classList.add("err");
+      msg.textContent = "Could not export Zoho CSV: " + e.message;
+    } finally {
+      updateExportButton();
+    }
+  }
+
+  function closeShortcuts() {
+    $("shortcuts-pop").hidden = true;
+    $("shortcuts-btn").setAttribute("aria-expanded", "false");
+  }
+
+  $("shortcuts-btn").addEventListener("click", (e) => {
+    e.stopPropagation();
+    const pop = $("shortcuts-pop");
+    const opening = pop.hidden;
+    pop.hidden = !opening;
+    $("shortcuts-btn").setAttribute("aria-expanded", opening ? "true" : "false");
+  });
+  document.addEventListener("click", (e) => {
+    if (!$("shortcuts-pop").hidden && !e.target.closest(".help-wrap")) closeShortcuts();
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && !$("shortcuts-pop").hidden) closeShortcuts();
+  });
+
+  document.querySelectorAll(".filter-btn").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      state.filter = btn.dataset.filter || "all";
+      document.querySelectorAll(".filter-btn").forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("active", active);
+        b.setAttribute("aria-selected", active ? "true" : "false");
+      });
+      renderList();
+    });
+  });
+
+  $("zoom-in").addEventListener("click", () => stepZoom(25));
+  $("zoom-out").addEventListener("click", () => stepZoom(-25));
+  $("zoom-fit").addEventListener("click", () => { state.zoom = null; applyZoom(); });
+
+  $("page-img").addEventListener("load", () => {
+    if (state.focusKey && state.viewMode === "read") highlight(state.focusKey);
+  });
+  $("approve").addEventListener("click", approve);
+  $("undo-entry").addEventListener("click", undoEntry);
+  $("set-aside").addEventListener("click", setAside);
+  $("add-files").addEventListener("click", () => {
+    if (!state.uploading && !state.saving) $("file-picker").click();
+  });
+  $("export-zoho").addEventListener("click", exportZoho);
+  $("export-zoho-top").addEventListener("click", exportZoho);
+  $("file-picker").addEventListener("change", () => uploadFiles($("file-picker").files));
+
+  init().catch((e) => {
+    $("status").textContent = "Could not load: " + e.message;
+    $("file-name").textContent = "Error";
+    setStatusTone("stop");
+  });
+  setInterval(poll, 800);
+})();
+</script>
+</body>
+</html>

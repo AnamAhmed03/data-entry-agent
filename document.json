@@ -1,0 +1,47 @@
+{
+  "name": "Indian GST purchase invoice",
+  "blocks": [
+    {
+      "key": "from", "label": "From", "side": "left",
+      "fields": [
+        {"key": "vendor", "label": "Vendor", "type": "string", "hint": "Name of the business that issued the invoice"},
+        {"key": "vendor_gstin", "label": "Vendor GSTIN", "type": "string", "hint": "GSTIN of the vendor, all 15 characters"}
+      ]
+    },
+    {
+      "key": "invoice", "label": "Invoice", "side": "right",
+      "fields": [
+        {"key": "invoice_no", "label": "Invoice no", "type": "string", "hint": "Invoice number, every character"},
+        {"key": "invoice_date", "label": "Invoice date", "type": "string", "hint": "Invoice date, written as YYYY-MM-DD"}
+      ]
+    },
+    {
+      "key": "bill_to", "label": "Bill to", "side": "left",
+      "fields": [
+        {"key": "buyer", "label": "Buyer", "type": "string", "hint": "Name of the business the invoice is billed to"},
+        {"key": "buyer_gstin", "label": "Buyer GSTIN", "type": "string", "hint": "GSTIN of the buyer, all 15 characters"}
+      ]
+    },
+    {
+      "key": "lines", "label": "Items", "table": true,
+      "fields": [
+        {"key": "description", "label": "Description", "type": "string", "hint": "Item description"},
+        {"key": "hsn", "label": "HSN", "type": "string", "hint": "HSN or SAC code of the item, keep leading zeros"},
+        {"key": "qty", "label": "Qty", "type": "number", "hint": "Quantity, the number only"},
+        {"key": "rate", "label": "Rate", "type": "number", "hint": "Price per unit, the number only"},
+        {"key": "gst_pct", "label": "GST %", "type": "number", "hint": "GST rate of the item in percent, the number only"},
+        {"key": "amount", "label": "Amount", "type": "number", "hint": "Line amount, the number only"}
+      ]
+    },
+    {
+      "key": "totals", "label": "Totals", "side": "right",
+      "fields": [
+        {"key": "taxable_value", "label": "Taxable value", "type": "number", "hint": "Total before tax"},
+        {"key": "cgst", "label": "CGST", "type": "number", "hint": "CGST amount, 0 if not on the page"},
+        {"key": "sgst", "label": "SGST", "type": "number", "hint": "SGST amount, 0 if not on the page"},
+        {"key": "igst", "label": "IGST", "type": "number", "hint": "IGST amount, 0 if not on the page"},
+        {"key": "total", "label": "Total", "type": "number", "hint": "Grand total payable, including tax"}
+      ]
+    }
+  ]
+}

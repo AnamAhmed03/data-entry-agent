@@ -1,0 +1,9 @@
+folder = "invoices"
+ocr = true
+sure_above = 0.95
+our_gstin = "29AABCE1234F1Z1"
+
+[reader]
+url = "http://localhost:11434/v1"
+model = "qwen3-vl:2b-instruct"
+thinking = "none"

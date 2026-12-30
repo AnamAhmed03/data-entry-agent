@@ -1,0 +1,22 @@
+[project]
+name = "data-entry-agent"
+version = "0.1.0"
+description = "Local invoice reader and review desk using RapidOCR and Ollama"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.12"
+# Windows versions are pinned for Smart App Control compatibility.
+dependencies = [
+    "rapidocr==3.10.1",
+    "pypdfium2",
+    "pillow",
+    "onnxruntime==1.32.0; sys_platform == 'win32'",
+    "numpy==2.5.5; sys_platform == 'win32'",
+    "opencv-python-headless==5.1.0.95; sys_platform == 'win32'",
+    "onnxruntime; sys_platform != 'win32'",
+]
+
+# This is an app with top-level scripts (app.py, checks.py, reader.py),
+# not an installable package. Tell uv to sync dependencies only.
+[tool.uv]
+package = false

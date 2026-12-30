@@ -1,0 +1,8 @@
+# OCR, PDF pages and pictures. Windows versions are fixed: tested with Smart App Control on.
+rapidocr==3.10.1
+pypdfium2
+pillow
+onnxruntime==1.32.0; sys_platform == "win32"
+numpy==2.5.5; sys_platform == "win32"
+opencv-python-headless==5.1.0.95; sys_platform == "win32"
+onnxruntime; sys_platform != "win32"
